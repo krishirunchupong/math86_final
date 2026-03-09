@@ -7,6 +7,7 @@ from simulation import simulatePathsUnderP
 from hedging import hedgeShortOptionDiscrete
 from analytics import summarizeDistribution, printSummary, compareParameterValues
 from plotting import plotHistogram, plotMetricVsParameter
+import numpy as np
 
 
 def runBaselineExperiment():
@@ -32,7 +33,7 @@ def runKappaExperiment():
     #again, we use the same parameters that we set before
     params = BASE_PARAMS.copy()
     #kappa values to test, larger the kappa the faster the reversion
-    kappaValues = [0.5, 1.0, 3.0, 8.0]
+    kappaValues = np.linspace(0.1, 8, 50)
 
     #run the experiment on each kappa
     results = compareParameterValues(
@@ -67,7 +68,7 @@ def runKappaExperiment():
 #this function shows how changing Eta (or volatility of the drift) affects hedging error
 def runEtaExperiment():
     params = BASE_PARAMS.copy()
-    etaValues = [0.02, 0.05, 0.10, 0.20]
+    etaValues = np.linspace(0.02, 0.20, 50)
 
     results = compareParameterValues(
         paramName="eta",
@@ -100,7 +101,7 @@ def runEtaExperiment():
 #this function shows how changing rho (correlation between stock shock and drift shock) affects hedging error
 def runRhoExperiment():
     params = BASE_PARAMS.copy()
-    rhoValues = [-0.8, -0.4, 0.0, 0.4, 0.8]
+    rhoValues = np.round(np.linspace(-0.8, 0.8, 50), 3)
 
     results = compareParameterValues(
         paramName="rho",
@@ -133,7 +134,12 @@ def runRhoExperiment():
 #this function shows how hedging frequency affects hedging performance
 def runHedgeFrequencyExperiment():
     base = BASE_PARAMS.copy()
-    stepValues = [12, 52, 252, 1000]
+    stepValues = [
+    4, 6, 8, 10, 12,
+    16, 20, 26, 36, 52,
+    78, 104, 156, 208, 252,
+    350, 500, 750, 1000, 1500
+    ]
     results = []
 
     for nSteps in stepValues:
@@ -183,7 +189,12 @@ def runHedgeFrequencyExperiment():
 #this function shows how transaction cost affect hedging performance
 def runTransactionCostExperiment():
     base = BASE_PARAMS.copy()
-    transactionCosts = [0.0, 0.001, 0.003, 0.005]
+    transactionCosts = [
+    0.0000, 0.0001, 0.0002, 0.0003, 0.0004,
+    0.0005, 0.0007, 0.0009, 0.0011, 0.0013,
+    0.0015, 0.0018, 0.0021, 0.0025, 0.0030,
+    0.0035, 0.0040, 0.0045, 0.0050, 0.0060
+    ]
     results = []
 
     for tc in transactionCosts:
